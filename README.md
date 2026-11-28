@@ -78,7 +78,7 @@ Install dependencies
     python manage.py runserver 127.0.0.1:8000 --noreload
 
 The API will now be available at http://127.0.0.1:8000.
-    
+
 ### 5. Start the frontend
 
 ```bash
@@ -162,4 +162,4 @@ The application uses the same business logic across both environments.
 
 1. **Render Free Tier:** Services may spin down after 15 minutes of inactivity. The initial API request can take approximately 30 seconds if the service needs to wake up.
 2. **Keep-Alive:** A background cron job pings the API every five minutes to reduce cold starts. This does not guarantee that the service will always remain active.
-3. **SQLite Concurrency:** SQLite does not support the same row-level locking behavior as PostgreSQL. Concurrency protection using `select_for_update` is therefore active only on PostgreSQL.
+3. **SQLite Concurrency:** SQLite does not support the same row-level locking behavior as PostgreSQL. Concurrency protection using `select_for_update` is therefore active only on PostgreSQL. 
