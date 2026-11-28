@@ -57,8 +57,28 @@ VITE_API_BASE_URL=https://wms-api-5hhx.onrender.com
 
 ### 4. Start the backend
 
-Ensure the Warehouse Management API is running locally on port `8000`.
+The UI requires the Warehouse Management API to be running locally on port `8000`. 
 
+Clone the [API repository](https://github.com/immabhay007/warehouse-api), set it up, and run it:
+
+```bash
+git clone https://github.com/immabhay007/warehouse-api.git
+cd warehouse-api
+python -m venv .venv
+
+Activate the virtual environment:
+    Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+    Mac/Linux: source .venv/bin/activate
+
+Install dependencies
+    pip install -r requirements.txt
+    python manage.py migrate --noinput
+
+    python manage.py seed_demo
+    python manage.py runserver 127.0.0.1:8000 --noreload
+
+The API will now be available at http://127.0.0.1:8000.
+    
 ### 5. Start the frontend
 
 ```bash
