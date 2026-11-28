@@ -1,10 +1,11 @@
+/// <reference types="node" />
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: false,
   workers: 1,
-  retries: 1,            // one retry to absorb a slow first poll; report flags flakiness
+  retries: 1,
   timeout: 45000,
   expect: { timeout: 15000 },
   reporter: [
@@ -21,5 +22,4 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
   ],
-  // NOTE: no webServer — the evaluator starts UI + API before running tests.
 });
